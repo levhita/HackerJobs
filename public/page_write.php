@@ -70,8 +70,8 @@
 		if ($captcha_enabled)
 		{
 			$resp = recaptcha_check_answer(CAPTCHA_PRIVATE_KEY,
-			$_SERVER["REMOTE_ADDR"], $_POST["recaptcha_challenge_field"],
-			$_POST["recaptcha_response_field"]);
+			$_SERVER["REMOTE_ADDR"],
+			isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '');
 			if (!$resp->is_valid) $errors['captcha'] = $translations['captcha']['captcha_error'];
 		}
 
@@ -164,8 +164,8 @@
 		if ($captcha_enabled)
 		{
 			$resp = recaptcha_check_answer(CAPTCHA_PRIVATE_KEY,
-			$_SERVER["REMOTE_ADDR"], $_POST["recaptcha_challenge_field"],
-			$_POST["recaptcha_response_field"]);
+			$_SERVER["REMOTE_ADDR"],
+			isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '');
 			if (!$resp->is_valid) $errors['captcha'] = $translations['captcha']['captcha_error'];
 		}
         if (!isset($type_id) || !is_numeric($type_id))

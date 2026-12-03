@@ -92,14 +92,6 @@
 									<tr>
 										<td valign="top"><label>Anti-Spam</label></td>
 										<td>
-											{literal}
-											<script type="text/javascript">
-											  var RecaptchaOptions = {
-											    theme : 'white',
-											    tabindex : 9
-											  };
-											</script>
-											{/literal}
 											{$the_captcha} <span class="validation-error">{if $smarty.session.apply_errors.captcha}
 											<img src="{$BASE_URL}_templates/{$THEME}/img/icon-delete.png" alt="" /> {$smarty.session.apply_errors.captcha}{/if}</span>
 										</td>
