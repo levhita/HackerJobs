@@ -157,14 +157,6 @@
 				{if $ENABLE_RECAPTCHA}
 				<fieldset>
 					<legend>{$translations.captcha.captcha_title}</legend>
-					{literal}
-					<script type="text/javascript">
-					  var RecaptchaOptions = {
-					    theme : 'white',
-					    tabindex : 9
-					  };
-					</script>
-					{/literal}
 					{$the_captcha} <span class="validation-error">{if $errors.captcha}
 					<img src="{$BASE_URL}_templates/{$THEME}/img/icon-delete.png" alt="" /> {$errors.captcha}{/if}</span>
 				</fieldset>

@@ -31,15 +31,7 @@
 						<span class="validation-error">{if $errors.contact_msg}<img src="{$BASE_URL}_templates/{$THEME}/img/icon-delete.png" alt="" />{/if}</span>
 						{if $ENABLE_RECAPTCHA}
 							<br /><br />
-							<label for="recaptcha_response_field">{$translations.captcha.captcha_title}:</label><br />
-							{literal}
-							<script type="text/javascript">
-							  var RecaptchaOptions = {
-							    theme : 'white',
-							    tabindex : 9
-							  };
-							</script>
-							{/literal}
+							<label>{$translations.captcha.captcha_title}:</label><br />
 							{$the_captcha}
 							<span class="validation-error">{if $errors.captcha}<img src="{$BASE_URL}_templates/{$THEME}/img/icon-delete.png" alt="" /> {$errors.captcha}{/if}</span>
 						{/if}
